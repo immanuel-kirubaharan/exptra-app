@@ -39,7 +39,7 @@ const ACCOUNT_CHART_COLORS = [
 
 export default function DashboardScreen() {
   const { settings } = useApp();
-  const { getMonthlyTransactions, getTotalExpense, getTotalIncome, getPendingBills, getOverdueBills, getCategoryWiseExpense, getAccountWiseData, transactions, bills, addTransaction, updateTransaction } = useTransactions();
+  const { getMonthlyTransactions, getTotalExpense, getTotalIncome, getPendingBills, getOverdueBills, getCategoryWiseExpense, getAccountWiseData, transactions, bills, addTransaction, updateTransaction, getBillAmountForMonth } = useTransactions();
   const { accounts, getTotalBalance, updateAccountBalance } = useAccounts();
   const insets = useSafeAreaInsets();
   const router = useRouter();
@@ -151,7 +151,7 @@ export default function DashboardScreen() {
   // Calculate pending bills for selected month (not just current month)
   const totalPendingAmount = pendingBills.reduce((sum, bill) => {
     const hasPaidThisMonth = bill.payments?.some(p => p.year === selectedYear && p.month === selectedMonth);
-    return hasPaidThisMonth ? sum : sum + bill.amount;
+    return hasPaidThisMonth ? sum : sum + getBillAmountForMonth(bill, selectedYear, selectedMonth);
   }, 0);
   
   const bankBalance = getTotalBalance();
@@ -240,9 +240,6 @@ export default function DashboardScreen() {
                 console.log('Budget status:', status);
               }}
             />
-            <Text style={[styles.remainingText, { color: themeColors.onSurfaceVariant, paddingBottom: 16, paddingHorizontal: 20 }]}>
-              {getRemainingDaysInMonth()} days remaining this month
-            </Text>
           </Card.Content>
         </Card>
       </Animated.View>

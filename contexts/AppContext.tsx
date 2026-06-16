@@ -15,6 +15,7 @@ export interface UserSettings {
   monthStartDate: number;
   isInitialSetupComplete: boolean;
   biometricEnabled?: boolean;
+  isProUser?: boolean;
   notificationPreferences?: NotificationPreferences;
 }
 
@@ -32,6 +33,7 @@ const defaultSettings: UserSettings = {
   monthStartDate: 1,
   isInitialSetupComplete: false,
   biometricEnabled: false,
+  isProUser: false,
   notificationPreferences: {
     enabled: false,
   },
@@ -50,7 +52,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
       setLoading(false);
       return;
     }
-    
+
     setLoading(true);
     try {
       // Try AsyncStorage first for faster loading (especially important for returning users)
@@ -59,7 +61,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
         // Use cached settings immediately
         setSettings(JSON.parse(storedSettings));
         setLoading(false);
-        
+
         // Then try to sync with Firestore in the background
         try {
           const docRef = doc(db, 'users', user.uid);
@@ -76,11 +78,11 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
         }
         return;
       }
-      
+
       // If no cached settings, try to load from Firestore
       const docRef = doc(db, 'users', user.uid);
       const docSnap = await getDoc(docRef);
-      
+
       if (docSnap.exists()) {
         const data = docSnap.data() as UserSettings;
         setSettings(data);
@@ -101,15 +103,15 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
 
   const updateSettings = async (newSettings: Partial<UserSettings>) => {
     if (!user) return;
-    
+
     const updatedSettings = { ...settings, ...newSettings };
     setSettings(updatedSettings);
-    
+
     try {
       // Save to both Firestore and AsyncStorage
       const docRef = doc(db, 'users', user.uid);
       await setDoc(docRef, updatedSettings, { merge: true });
-      
+
       await AsyncStorage.setItem(
         `user_settings_${user.uid}`,
         JSON.stringify(updatedSettings)

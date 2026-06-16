@@ -84,7 +84,7 @@ export default function NotificationSettings({
       </Card>
 
       {/* Info Section */}
-      <View style={styles.infoSection}>
+      {/* <View style={styles.infoSection}>
         <Text style={styles.infoTitle}>💡 How it works</Text>
         <Text style={styles.infoText}>
           • Frequency: 3 random notifications per day
@@ -95,7 +95,7 @@ export default function NotificationSettings({
         <Text style={styles.infoText}>
           • Time: (8-9am), (12-2pm), (6-9pm)
         </Text>
-      </View>
+      </View> */}
     </View>
   );
 }

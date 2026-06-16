@@ -22,7 +22,8 @@ const MAPPING = {
   'list.bullet': 'format-list-bulleted',
   'doc.text.fill': 'description',
   'gearshape.fill': 'settings',
-  'chart.bar.fill': 'bar-chart'
+  'chart.bar.fill': 'bar-chart',
+  'sparkles': 'auto-awesome',
 } as IconMapping;
 
 /**
